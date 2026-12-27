@@ -243,6 +243,7 @@ tile_map_data = PackedByteArray("AAD9//z/AAABAAAAAAD8//z/AAACAAAAAAD7//z/AAABAAA
 tile_set = SubResource("TileSet_ykcdr")
 
 [node name="Pellets" type="TileMapLayer" parent="." unique_id=508730895]
+tile_map_data = PackedByteArray("AAAIAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_35kre")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pellets" unique_id=2107263753]
