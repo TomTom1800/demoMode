@@ -196,6 +196,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 2d_physics/layer_1="Walls"
 2d_physics/layer_2="Player"
+2d_physics/layer_3="Pellets"
 
 [physics]
 

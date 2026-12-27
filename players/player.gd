@@ -6,6 +6,8 @@ extends CharacterBody2D
 var direction := Vector2.ZERO
 var next_direction := Vector2.ZERO
 var target := Vector2.ZERO
+var score := 0
+
 
 func _ready():
 	global_position = get_nearest_grid_center()
@@ -59,3 +61,7 @@ func can_move(dir: Vector2) -> bool:
 	query.exclude = [get_rid()]
 
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+func collect_coin():
+	score += 1
+	print("Score: " , score)
