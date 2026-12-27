@@ -1,13 +1,10 @@
 [gd_scene format=4 uid="uid://b2ui8e2517prt"]
 
 [ext_resource type="Texture2D" uid="uid://4hlgby0mgovp" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_k665p"]
-[ext_resource type="Texture2D" uid="uid://j26g0tws00t3" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_1.png" id="2_23a4i"]
-[ext_resource type="Texture2D" uid="uid://42s3ymyx2cfk" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_2.png" id="3_4r0q5"]
-[ext_resource type="Texture2D" uid="uid://dcsxreyrd5ydn" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_3.png" id="4_pupne"]
-[ext_resource type="Texture2D" uid="uid://gdkqbc5ejhr1" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_4.png" id="5_4r5h8"]
 [ext_resource type="Texture2D" uid="uid://lxspe3ghxrxe" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_1.png" id="6_4r5h8"]
 [ext_resource type="Script" uid="uid://b6rcw1w1k53qk" path="res://players/player.gd" id="6_ianag"]
 [ext_resource type="Texture2D" uid="uid://ddalgcksebxb3" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Character.png" id="6_u2ard"]
+[ext_resource type="PackedScene" uid="uid://cvewbhlf3nqkg" path="res://levels/coin.tscn" id="6_wjtbo"]
 [ext_resource type="Texture2D" uid="uid://dkd0b7xoeeh4" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_2.png" id="7_u2ard"]
 [ext_resource type="Texture2D" uid="uid://c2usdufi4rtxn" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_3.png" id="8_ianag"]
 [ext_resource type="Texture2D" uid="uid://craegea46lu8w" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_4.png" id="9_wjtbo"]
@@ -137,47 +134,12 @@ texture = ExtResource("1_k665p")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ykcdr")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_03na7"]
-texture = ExtResource("2_23a4i")
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qtlnl"]
-texture = ExtResource("3_4r0q5")
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2cfip"]
-texture = ExtResource("4_pupne")
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sqirv"]
-texture = ExtResource("5_4r5h8")
-0:0/0 = 0
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jfa7v"]
+resource_name = "animatedCoin"
+scenes/1/scene = ExtResource("6_wjtbo")
 
 [sub_resource type="TileSet" id="TileSet_35kre"]
-sources/0 = SubResource("TileSetAtlasSource_03na7")
-sources/1 = SubResource("TileSetAtlasSource_qtlnl")
-sources/2 = SubResource("TileSetAtlasSource_2cfip")
-sources/3 = SubResource("TileSetAtlasSource_sqirv")
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_c81vo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_23a4i")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_4r0q5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_pupne")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_4r5h8")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+sources/4 = SubResource("TileSetScenesCollectionSource_jfa7v")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ianag"]
 size = Vector2(14, 14)
@@ -243,13 +205,8 @@ tile_map_data = PackedByteArray("AAD9//z/AAABAAAAAAD8//z/AAACAAAAAAD7//z/AAABAAA
 tile_set = SubResource("TileSet_ykcdr")
 
 [node name="Pellets" type="TileMapLayer" parent="." unique_id=508730895]
-tile_map_data = PackedByteArray("AAAIAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAADAAMABAAAAAAAAQAFAAIABAAAAAAAAQA=")
 tile_set = SubResource("TileSet_35kre")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pellets" unique_id=2107263753]
-position = Vector2(136, 8)
-sprite_frames = SubResource("SpriteFrames_c81vo")
-autoplay = "default"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1044932533]
 position = Vector2(8, 8)
