@@ -172,8 +172,6 @@ texture = ExtResource("6_u2ard")
 [sub_resource type="TileSet" id="TileSet_03na7"]
 sources/1 = SubResource("TileSetAtlasSource_anah5")
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_pupne"]
-
 [node name="Intro_level" type="Node" unique_id=1769723374]
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=234831750]
@@ -185,8 +183,6 @@ tile_map_data = PackedByteArray("AAADAAMABAAAAAAAAQAFAAIABAAAAAAAAQA=")
 tile_set = SubResource("TileSet_35kre")
 
 [node name="Enemies" type="TileMapLayer" parent="." unique_id=521454133]
-tile_map_data = PackedByteArray("AAD6/wAAAQABAAMAAAA=")
 tile_set = SubResource("TileSet_03na7")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies" unique_id=1254355866]
-sprite_frames = SubResource("SpriteFrames_pupne")
+[node name="Spawn" type="Marker2D" parent="." unique_id=1053492468]

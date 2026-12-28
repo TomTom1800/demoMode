@@ -20,6 +20,7 @@ func load_level():
 	score = 0
 	total = level.get_node("Pellets").get_used_cells().size()
 	$Player.teleport(level.get_node("Spawn").global_position)
+	print("Spawn: ", level.get_node("Spawn").global_position, " Player: ", $Player.global_position)
 
 func coin_collected():
 	score += 1

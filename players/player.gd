@@ -50,7 +50,6 @@ func get_nearest_grid_center() -> Vector2:
 	var offset = Vector2(tile_size / 2.0, tile_size / 2.0)
 	return (global_position - offset).snapped(Vector2(tile_size, tile_size)) + offset
 
-
 func can_move(dir: Vector2) -> bool:
 	if dir == Vector2.ZERO:
 		return false
