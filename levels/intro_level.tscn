@@ -1,15 +1,8 @@
 [gd_scene format=4 uid="uid://b2ui8e2517prt"]
 
 [ext_resource type="Texture2D" uid="uid://4hlgby0mgovp" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_k665p"]
-[ext_resource type="Script" uid="uid://dbwe80ee7ftmh" path="res://levels/gameLogic.gd" id="1_pupne"]
-[ext_resource type="Texture2D" uid="uid://lxspe3ghxrxe" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_1.png" id="6_4r5h8"]
-[ext_resource type="Script" uid="uid://b6rcw1w1k53qk" path="res://players/player.gd" id="6_ianag"]
 [ext_resource type="Texture2D" uid="uid://ddalgcksebxb3" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Character.png" id="6_u2ard"]
-[ext_resource type="PackedScene" uid="uid://cvewbhlf3nqkg" path="res://levels/coin.tscn" id="6_wjtbo"]
-[ext_resource type="Texture2D" uid="uid://dkd0b7xoeeh4" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_2.png" id="7_u2ard"]
-[ext_resource type="Texture2D" uid="uid://c2usdufi4rtxn" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_3.png" id="8_ianag"]
-[ext_resource type="Texture2D" uid="uid://craegea46lu8w" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/Character_animation/priests_idle/priest1/v1/priest1_v1_4.png" id="9_wjtbo"]
-[ext_resource type="PackedScene" uid="uid://b8g17f6hehdq7" path="res://levels/second_level.tscn" id="10_4r5h8"]
+[ext_resource type="PackedScene" uid="uid://cvewbhlf3nqkg" path="res://items/coin.tscn" id="6_wjtbo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ykcdr"]
 texture = ExtResource("1_k665p")
@@ -145,29 +138,6 @@ physics_layer_0/collision_layer = 4
 physics_layer_0/collision_mask = 2
 sources/4 = SubResource("TileSetScenesCollectionSource_jfa7v")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ianag"]
-size = Vector2(14, 14)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wjtbo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_4r5h8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_u2ard")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_ianag")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_wjtbo")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_anah5"]
 texture = ExtResource("6_u2ard")
 0:0/0 = 0
@@ -204,42 +174,19 @@ sources/1 = SubResource("TileSetAtlasSource_anah5")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pupne"]
 
-[node name="Node" type="Node" unique_id=1342612219]
+[node name="Intro_level" type="Node" unique_id=1769723374]
 
-[node name="Intro_level" type="Node" parent="." unique_id=1769723374]
-script = ExtResource("1_pupne")
-next_level = "uid://b8g17f6hehdq7"
-
-[node name="Walls" type="TileMapLayer" parent="Intro_level" unique_id=234831750]
+[node name="Walls" type="TileMapLayer" parent="." unique_id=234831750]
 tile_map_data = PackedByteArray("AAD9//z/AAABAAAAAAD8//z/AAACAAAAAAD7//z/AAABAAAAAAD6//z/AAACAAAAAAD5//z/AAACAAAAAAD4//z/AAACAAAAAAD3//z/AAACAAAAAAD2//z/AAACAAAAAAD1//z/AAAAAAAAAAD1//3/AAAAAAEAAAD1//7/AAAAAAEAAAD1////AAAAAAEAAAD1/wAAAAAAAAEAAAD1/wEAAAAAAAEAAAD1/wIAAAAAAAEAAAD1/wMAAAAAAAEAAAD1/wQAAAAAAAEAAAD1/wUAAAAAAAQAAAD2/wUAAAABAAQAAAD3/wUAAAABAAQAAAD4/wUAAAABAAQAAAD5/wUAAAABAAQAAAD6/wUAAAABAAQAAAD7/wUAAAABAAQAAAD8/wUAAAABAAQAAAD9/wUAAAABAAQAAAD+/wUAAAABAAQAAAD//wUAAAABAAQAAAAAAAUAAAABAAQAAAABAAUAAAABAAQAAAACAAUAAAABAAQAAAADAAUAAAABAAQAAAAEAAUAAAABAAQAAAAFAAUAAAABAAQAAAAGAAUAAAABAAQAAAAHAAUAAAABAAQAAAAIAAUAAAABAAQAAAAJAAUAAAABAAQAAAAKAAUAAAAFAAQAAAAKAAQAAAAFAAMAAAAKAAMAAAAFAAMAAAAKAAIAAAAFAAIAAAAKAAEAAAAFAAIAAAAKAAAAAAAFAAIAAAAKAP//AAAFAAIAAAAKAP7/AAAFAAIAAAAKAP3/AAAFAAIAAAAKAPz/AAAFAAAAAAD///z/AAAGAAMAAAAAAPz/AAAHAAMAAAD+//z/AAACAAAAAAD2//3/AAAGAAAAAAD2//7/AAAGAAEAAAD2////AAAGAAIAAAD3//3/AAAHAAAAAAD3//7/AAAHAAEAAAD3////AAAHAAIAAAD4//3/AAAIAAAAAAD4//7/AAAIAAEAAAD4////AAAIAAIAAAD5//3/AAAJAAAAAAD5//7/AAAJAAEAAAD5////AAAJAAIAAAD6//3/AAAGAAAAAAD6//7/AAAGAAEAAAD6////AAAGAAIAAAD7//3/AAAHAAAAAAD7//7/AAAHAAEAAAD7////AAAHAAIAAAD8//3/AAAIAAAAAAD8//7/AAAIAAEAAAD8////AAAIAAIAAAD9//3/AAAJAAAAAAD9//7/AAAJAAEAAAD9////AAAJAAIAAAD+//3/AAAGAAAAAAD+//7/AAAGAAEAAAD+////AAAGAAIAAAD///3/AAAHAAAAAAD///7/AAAHAAEAAAD/////AAAHAAIAAAAAAP3/AAAIAAAAAAAAAP7/AAAIAAEAAAAAAP//AAAIAAIAAAABAP3/AAAJAAAAAAABAP7/AAAJAAEAAAABAP//AAAJAAIAAAACAP3/AAAGAAAAAAACAP7/AAAGAAEAAAACAP//AAAGAAIAAAADAP3/AAAHAAAAAAADAP7/AAAHAAEAAAADAP//AAAHAAIAAAAEAP3/AAAIAAAAAAAEAP7/AAAIAAEAAAAEAP//AAAIAAIAAAAFAP3/AAAJAAAAAAAFAP7/AAAJAAEAAAAFAP//AAAJAAIAAAAGAP3/AAAGAAAAAAAGAP7/AAAGAAEAAAAGAP//AAAGAAIAAAAHAP3/AAAHAAAAAAAHAP7/AAAHAAEAAAAHAP//AAAHAAIAAAAIAP3/AAAIAAAAAAAIAP7/AAAIAAEAAAAIAP//AAAIAAIAAAAJAP3/AAAJAAAAAAAJAP7/AAAJAAEAAAAJAP//AAAJAAIAAAAGAAAAAAAGAAAAAAAGAAEAAAAGAAEAAAAGAAIAAAAGAAAAAAAHAAAAAAAHAAAAAAAHAAEAAAAHAAEAAAAHAAIAAAAHAAAAAAAIAAAAAAAIAAAAAAAIAAEAAAAIAAEAAAAIAAIAAAAIAAAAAAAJAAAAAAAJAAAAAAAJAAEAAAAJAAEAAAAJAAIAAAAJAAAAAAACAAAAAAAGAAAAAAACAAEAAAAGAAEAAAACAAIAAAAHAAAAAAADAAAAAAAHAAAAAAADAAEAAAAHAAEAAAADAAIAAAAIAAAAAAAEAAAAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAIAAAAJAAAAAAAFAAAAAAAJAAAAAAAFAAEAAAAJAAEAAAAFAAIAAAAGAAAAAAD+/wAAAAAGAAAAAAD+/wEAAAAGAAEAAAD+/wIAAAAHAAAAAAD//wAAAAAHAAAAAAD//wEAAAAHAAEAAAD//wIAAAAIAAAAAAAAAAAAAAAIAAAAAAAAAAEAAAAIAAEAAAAAAAIAAAAJAAAAAAABAAAAAAAJAAAAAAABAAEAAAAJAAEAAAABAAIAAAAGAAAAAAD6/wAAAAAGAAAAAAD6/wEAAAAGAAEAAAD6/wIAAAAGAAAAAAD7/wAAAAAHAAAAAAD7/wEAAAAHAAEAAAD7/wIAAAAHAAAAAAD8/wAAAAAIAAAAAAD8/wEAAAAIAAEAAAD8/wIAAAAIAAAAAAD9/wAAAAAJAAAAAAD9/wEAAAAJAAEAAAD9/wIAAAAGAAAAAAD2/wAAAAAGAAAAAAD2/wEAAAAGAAEAAAD2/wIAAAAGAAAAAAD3/wAAAAAHAAAAAAD3/wEAAAAHAAEAAAD3/wIAAAAHAAAAAAD4/wAAAAAIAAAAAAD4/wEAAAAIAAEAAAD4/wIAAAAIAAAAAAD5/wAAAAAJAAAAAAD5/wEAAAAJAAEAAAD5/wIAAAAJAAAAAAD2/wMAAAAGAAEAAAD2/wQAAAAGAAIAAAD3/wMAAAAHAAEAAAD3/wQAAAAHAAIAAAD4/wMAAAAIAAEAAAD4/wQAAAAIAAIAAAD5/wMAAAAJAAEAAAD5/wQAAAAJAAIAAAD6/wMAAAAGAAEAAAD6/wQAAAAGAAIAAAD7/wMAAAAHAAEAAAD7/wQAAAAHAAIAAAD8/wMAAAAIAAEAAAD8/wQAAAAIAAIAAAD9/wMAAAAGAAEAAAD9/wQAAAAGAAIAAAD+/wMAAAAHAAEAAAD+/wQAAAAHAAIAAAD//wMAAAAIAAEAAAD//wQAAAAIAAIAAAAAAAMAAAAJAAEAAAAAAAQAAAAJAAIAAAABAAMAAAAGAAEAAAABAAQAAAAGAAIAAAACAAMAAAAHAAEAAAACAAQAAAAHAAIAAAADAAMAAAAIAAEAAAADAAQAAAAIAAIAAAAEAAMAAAAJAAEAAAAEAAQAAAAJAAIAAAAFAAMAAAAGAAEAAAAFAAQAAAAGAAIAAAAGAAMAAAAGAAEAAAAGAAQAAAAGAAIAAAAHAAMAAAAHAAEAAAAHAAQAAAAHAAIAAAAIAAMAAAAIAAEAAAAIAAQAAAAIAAIAAAAJAAMAAAAJAAEAAAAJAAQAAAAJAAIAAAADAPz/AAACAAAAAAAEAPz/AAACAAAAAAAGAPz/AAACAAAAAAAHAPz/AAACAAAAAAAJAPz/AAACAAAAAAACAPz/AAACAAAAAAAFAPz/AAACAAAAAAAIAPz/AAACAAAAAAABAPz/AAACAAAAAAA=")
 tile_set = SubResource("TileSet_ykcdr")
 
-[node name="Pellets" type="TileMapLayer" parent="Intro_level" unique_id=508730895]
+[node name="Pellets" type="TileMapLayer" parent="." unique_id=508730895]
 tile_map_data = PackedByteArray("AAADAAMABAAAAAAAAQAFAAIABAAAAAAAAQA=")
 tile_set = SubResource("TileSet_35kre")
 
-[node name="Player" type="CharacterBody2D" parent="Intro_level" unique_id=1044932533]
-position = Vector2(8, 8)
-collision_layer = 2
-collision_mask = 5
-script = ExtResource("6_ianag")
-
-[node name="Camera2D" type="Camera2D" parent="Intro_level/Player" unique_id=399809394]
-zoom = Vector2(3, 3)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Intro_level/Player" unique_id=467433715]
-shape = SubResource("RectangleShape2D_ianag")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Intro_level/Player" unique_id=860151265]
-sprite_frames = SubResource("SpriteFrames_wjtbo")
-autoplay = "default"
-frame_progress = 0.40166056
-
-[node name="Enemies" type="TileMapLayer" parent="Intro_level" unique_id=521454133]
+[node name="Enemies" type="TileMapLayer" parent="." unique_id=521454133]
 tile_map_data = PackedByteArray("AAD6/wAAAQABAAMAAAA=")
 tile_set = SubResource("TileSet_03na7")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Intro_level/Enemies" unique_id=1254355866]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies" unique_id=1254355866]
 sprite_frames = SubResource("SpriteFrames_pupne")
-
-[node name="second_level" parent="." unique_id=417105549 instance=ExtResource("10_4r5h8")]
