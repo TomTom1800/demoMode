@@ -10,6 +10,7 @@ var score := 0
 
 
 func _ready():
+	add_to_group("player")
 	global_position = get_nearest_grid_center()
 	target = global_position
 
@@ -68,3 +69,12 @@ func collect_coin():
 	print("Score: ", score, "/", total)
 	if score == total:
 		print("Level complete!")
+
+func add_point():
+	get_tree().current_scene.coin_collected()
+
+func teleport(pos: Vector2):
+	global_position = pos
+	global_position = get_nearest_grid_center()
+	target = global_position
+	direction = Vector2.ZERO
