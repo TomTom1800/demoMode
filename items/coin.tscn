@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cvewbhlf3nqkg"]
+
+[ext_resource type="Texture2D" uid="uid://j26g0tws00t3" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_1.png" id="1_kwv4t"]
+[ext_resource type="Texture2D" uid="uid://42s3ymyx2cfk" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_2.png" id="2_yvt6c"]
+[ext_resource type="Texture2D" uid="uid://dcsxreyrd5ydn" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_3.png" id="3_06763"]
+[ext_resource type="Texture2D" uid="uid://gdkqbc5ejhr1" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_4.png" id="4_okryo"]
+[ext_resource type="Script" uid="uid://vbxwvfas0d2s" path="res://items/coin.gd" id="5_yvt6c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c81vo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kwv4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_yvt6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_06763")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_okryo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yvt6c"]
+radius = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1646244522]
+sprite_frames = SubResource("SpriteFrames_c81vo")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=873693403]
+collision_mask = 2
+script = ExtResource("5_yvt6c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1914823609]
+shape = SubResource("CircleShape2D_yvt6c")
