@@ -64,4 +64,7 @@ func can_move(dir: Vector2) -> bool:
 
 func collect_coin():
 	score += 1
-	print("Score: " , score)
+	var total = get_parent().total_pellets
+	print("Score: ", score, "/", total)
+	if score == total:
+		print("Level complete!")
