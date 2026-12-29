@@ -8,12 +8,11 @@ var target: Vector2
 @onready var player: Node2D = get_tree().current_scene.get_node("Player")
 
 func _ready():
-	print("Scene: ", get_tree().current_scene.name)
-	print("Walls: ", get_tree().current_scene.get_node_or_null("Walls"))
 	astar.region = walls.get_used_rect()
 	astar.cell_size = walls.tile_set.tile_size
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar.update()
+	print("Enemy loading done")
 
 	# Mark tiles that have collision as solid
 	for cell in walls.get_used_cells():

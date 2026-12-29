@@ -81,3 +81,4 @@ func teleport(pos: Vector2):
 	target = global_position
 	direction = Vector2.ZERO
 	next_direction = Vector2.ZERO
+	print("Player teleported")
