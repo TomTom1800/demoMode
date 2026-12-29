@@ -1,10 +1,12 @@
 [gd_resource type="TileSet" format=3 uid="uid://xbde6li3141n"]
 
 [ext_resource type="PackedScene" uid="uid://cvewbhlf3nqkg" path="res://items/coin.tscn" id="1_gfnkm"]
+[ext_resource type="PackedScene" uid="uid://55ck2cc6uank" path="res://items/small_blue_flask.tscn" id="2_o4lk4"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jfa7v"]
 resource_name = "animatedCoin"
 scenes/1/scene = ExtResource("1_gfnkm")
+scenes/3/scene = ExtResource("2_o4lk4")
 
 [resource]
 physics_layer_0/collision_layer = 4

@@ -29,7 +29,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_yvt6c"]
 radius = 5.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1646244522]
+[node name="animatedCoin" type="AnimatedSprite2D" unique_id=1646244522]
 sprite_frames = SubResource("SpriteFrames_c81vo")
 autoplay = "default"
 
