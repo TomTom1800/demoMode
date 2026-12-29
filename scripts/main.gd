@@ -47,8 +47,14 @@ func load_level():
 	$Player.teleport(level.get_node("Spawn").global_position)
 	print("Level loading done")
 
-func coin_collected():
+# Counts a picked-up item and changes level once all points are collected
+func items_collected(item: String):
+	collected[item] = collected.get(item, 0) + 1
 	score += 1
-	if score == total and index + 1 < levels.size():
-		index += 1
-		load_level.call_deferred()
+	print(item, ": ", collected[item], "/", totals.get(item, 0))
+
+	# If everything has been collected and next level exists -> go next level
+	if score == total:
+		if index + 1 < levels.size():
+			index += 1
+			load_level.call_deferred()

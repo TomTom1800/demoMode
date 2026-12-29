@@ -74,15 +74,8 @@ func can_move(dir: Vector2) -> bool:
 
 # Item collection
 func collect_item(item: String):
-	var main = get_parent()
-	collected[item] = collected.get(item, 0) + 1
-	print(item, ": ", collected[item], "/", main.totals.get(item, 0))
+	get_parent().items_collected(item)
 
-	if item == "coin" and collected[item] == main.totals.get("coin", 0):
-		print("Level complete!")
-		if main.index + 1 < main.levels.size():
-			main.index += 1
-			main.load_level.call_deferred()
 
 # Teleporting, currently used for spawning the player in levels
 func teleport(pos: Vector2):
