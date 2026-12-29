@@ -63,7 +63,7 @@ func can_move(dir: Vector2) -> bool:
 
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
-func collect_coin():
+func collect_item(item: String):
 	score += 1
 	var total = get_parent().total
 	print("Score: ", score, "/", total)

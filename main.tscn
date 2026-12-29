@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxtlfgcjaa1vm"]
 
-[ext_resource type="Script" uid="uid://ccemqj2fcxso3" path="res://levels/main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://ccemqj2fcxso3" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b2ui8e2517prt" path="res://levels/intro_level.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dvvx1sh8ie5g7" path="res://players/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b8g17f6hehdq7" path="res://levels/second_level.tscn" id="3_lquwl"]

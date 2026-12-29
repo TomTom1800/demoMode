@@ -33,6 +33,7 @@ size = Vector2(8, 10)
 sprite_frames = SubResource("SpriteFrames_kx264")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=846621422]
+collision_mask = 2
 script = ExtResource("5_a17li")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=565891360]
