@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://bntslbyw8q146" path="res://tileSets/walls_tileset.tres" id="1_q3uw2"]
 [ext_resource type="TileSet" uid="uid://xbde6li3141n" path="res://tileSets/Pellets_tileset.tres" id="2_q3uw2"]
 [ext_resource type="TileSet" uid="uid://c44w8dbake71v" path="res://tileSets/Enemies_tileset.tres" id="3_fmjjk"]
+[ext_resource type="PackedScene" uid="uid://cph112pmaprrr" path="res://enemies/basic_enemy.tscn" id="4_fmjjk"]
 
 [node name="Intro_level" type="Node" unique_id=1769723374]
 
@@ -11,10 +12,13 @@ tile_map_data = PackedByteArray("AAD9//z/AAABAAAAAAD8//z/AAACAAAAAAD7//z/AAABAAA
 tile_set = ExtResource("1_q3uw2")
 
 [node name="Pellets" type="TileMapLayer" parent="." unique_id=508730895]
-tile_map_data = PackedByteArray("AAADAAMABAAAAAAAAQAFAAIABAAAAAAAAQAHAAIABAAAAAAAAQAHAAAABAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAACAAAABAAAAAAAAQA=")
 tile_set = ExtResource("2_q3uw2")
 
 [node name="Enemies" type="TileMapLayer" parent="." unique_id=521454133]
 tile_set = ExtResource("3_fmjjk")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=1053492468]
+
+[node name="AnimatedSprite2D" parent="." unique_id=1765899546 instance=ExtResource("4_fmjjk")]
+position = Vector2(-136, -5)

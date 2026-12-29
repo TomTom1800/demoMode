@@ -4,8 +4,8 @@ extends AnimatedSprite2D
 
 var astar := AStarGrid2D.new()
 var target: Vector2
-@onready var walls: TileMapLayer = get_tree().current_scene.find_child("Walls")
-@onready var player: Node2D = get_tree().current_scene.find_child("Player")
+@onready var walls: TileMapLayer = owner.get_node("Walls")
+@onready var player: Node2D = get_tree().current_scene.get_node("Player")
 
 func _ready():
 	print("Scene: ", get_tree().current_scene.name)
@@ -25,6 +25,8 @@ func _ready():
 	$Area2D.body_entered.connect(_on_body_entered)
 
 func _physics_process(delta):
+	if not get_tree().current_scene.gameOn:
+		return
 	var step = speed * delta
 
 	if global_position.distance_to(target) <= step:

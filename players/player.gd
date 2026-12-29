@@ -42,6 +42,7 @@ func _physics_process(delta):
 				direction = next_direction
 			if can_move(direction):
 				target += direction * tile_size
+				get_tree().current_scene.gameOn = true
 
 	global_position = global_position.move_toward(target, step)
 
@@ -68,6 +69,8 @@ func collect_coin():
 	print("Score: ", score, "/", total)
 	if score == total:
 		print("Level complete!")
+		get_parent().index += 1
+		get_parent().load_level()
 
 func add_point():
 	get_tree().current_scene.coin_collected()
@@ -77,3 +80,4 @@ func teleport(pos: Vector2):
 	global_position = get_nearest_grid_center()
 	target = global_position
 	direction = Vector2.ZERO
+	next_direction = Vector2.ZERO
