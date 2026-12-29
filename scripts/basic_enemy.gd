@@ -1,33 +1,37 @@
 extends AnimatedSprite2D
 
 @export var speed: float = 48.0  # slower than the player (64)
-
 var astar := AStarGrid2D.new()
 var target: Vector2
 @onready var walls: TileMapLayer = owner.get_node("Walls")
 @onready var player: Node2D = get_tree().current_scene.get_node("Player")
 
 func _ready():
+	print("Enemy loading...")
 	astar.region = walls.get_used_rect()
 	astar.cell_size = walls.tile_set.tile_size
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar.update()
-	print("Enemy loading done")
 
 	# Mark tiles that have collision as solid
 	for cell in walls.get_used_cells():
 		if walls.get_cell_tile_data(cell).get_collision_polygons_count(0) > 0:
 			astar.set_point_solid(cell)
 
+	# Centers the enemy to its starting square
 	global_position = cell_center(cell_at(global_position))
 	target = global_position
 	$Area2D.body_entered.connect(_on_body_entered)
+	print("Enemy loading done")
 
 func _physics_process(delta):
+	# Opponent starts executing its operations only when the game is on
 	if not get_tree().current_scene.gameOn:
 		return
+		
+	
+	# Handling enemy movement
 	var step = speed * delta
-
 	if global_position.distance_to(target) <= step:
 		global_position = target
 		var from = cell_at(global_position)
@@ -40,14 +44,17 @@ func _physics_process(delta):
 
 	global_position = global_position.move_toward(target, step)
 
+# Tells the cell coordinates from pixel coordinates. I.e. 166px, 12px is at cell (12, 1)
 func cell_at(pos: Vector2) -> Vector2i:
 	return walls.local_to_map(walls.to_local(pos))
 
+# Where is the center of the current cell
 func cell_center(cell: Vector2i) -> Vector2:
 	return walls.to_global(walls.map_to_local(cell))
 
+# Executes if the enemy collision hits another collision shape. Used to detect the player.
 func _on_body_entered(body):
 	print("body entered: ", body.name)
 	if body.is_in_group("player"):
-		print("Player found")
+		print("Basic enemy killed the player")
 		get_tree().reload_current_scene.call_deferred()

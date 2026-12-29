@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://42s3ymyx2cfk" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_2.png" id="2_yvt6c"]
 [ext_resource type="Texture2D" uid="uid://dcsxreyrd5ydn" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_3.png" id="3_06763"]
 [ext_resource type="Texture2D" uid="uid://gdkqbc5ejhr1" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/coin/coin_4.png" id="4_okryo"]
-[ext_resource type="Script" uid="uid://vbxwvfas0d2s" path="res://items/coin.gd" id="5_yvt6c"]
+[ext_resource type="Script" uid="uid://vbxwvfas0d2s" path="res://scripts/coin.gd" id="5_yvt6c"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_c81vo"]
 animations = [{

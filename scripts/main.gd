@@ -2,7 +2,6 @@ extends Node
 
 @export var levels: Array[PackedScene]
 
-
 var index := 0
 var level: Node
 var score := 0
@@ -12,34 +11,40 @@ var totals := {}
 var collected := {}
 
 func _ready():
-	print(name, " ", get_path(), " ", levels)
 	load_level()
 
+# Loads the level from levels folder and sets them up
 func load_level():
+	print("Level loading...")
 	gameOn = false
 
+	# If level exists, clear it and add the wanted level
 	if level:
 		$LevelHolder.remove_child(level)
 		level.queue_free()
 
 	level = levels[index].instantiate()
 	$LevelHolder.add_child(level)
+	
+	# Reset score, points, collectables etc.
 	score = 0
-
 	totals = {}
 	collected = {}
+	
 	var pellets: TileMapLayer = level.get_node("Pellets")
 	for cell in pellets.get_used_cells():
 		var source = pellets.tile_set.get_source(pellets.get_cell_source_id(cell))
+		
+		# Check that the item is a .tscn (scene tile)
 		if source is TileSetScenesCollectionSource:
 			var scene = source.get_scene_tile_scene(pellets.get_cell_alternative_tile(cell))
-			var kind = scene.resource_path.get_file().get_basename()
+			var kind = scene.resource_path.get_file().get_basename() #for example res://levels/coin.tscn → "coin"
 			totals[kind] = totals.get(kind, 0) + 1
-	total = totals.get("coin", 0)  # coins needed to finish the level
+	total = pellets.get_used_cells().size() # Total is sum of every item
 	print(totals)
 	
+	# Teleport the player to Spawn node (Spawn node (marker2D) must be on every level)
 	$Player.teleport(level.get_node("Spawn").global_position)
-#	print("Spawn: ", level.get_node("Spawn").global_position, " Player: ", $Player.global_position)
 	print("Level loading done")
 
 func coin_collected():
