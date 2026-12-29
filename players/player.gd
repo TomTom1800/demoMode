@@ -7,6 +7,8 @@ var direction := Vector2.ZERO
 var next_direction := Vector2.ZERO
 var target := Vector2.ZERO
 var score := 0
+var collected := {}
+
 
 
 func _ready():
@@ -63,17 +65,17 @@ func can_move(dir: Vector2) -> bool:
 
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
-func collect_item(item: String):
-	score += 1
-	var total = get_parent().total
-	print("Score: ", score, "/", total)
-	if score == total:
-		print("Level complete!")
-		get_parent().index += 1
-		get_parent().load_level()
 
-func add_point():
-	get_tree().current_scene.coin_collected()
+func collect_item(item: String):
+	var main = get_parent()
+	collected[item] = collected.get(item, 0) + 1
+	print(item, ": ", collected[item], "/", main.totals.get(item, 0))
+
+	if item == "coin" and collected[item] == main.totals.get("coin", 0):
+		print("Level complete!")
+		if main.index + 1 < main.levels.size():
+			main.index += 1
+			main.load_level.call_deferred()
 
 func teleport(pos: Vector2):
 	global_position = pos
@@ -81,4 +83,5 @@ func teleport(pos: Vector2):
 	target = global_position
 	direction = Vector2.ZERO
 	next_direction = Vector2.ZERO
+	collected = {}
 	print("Player teleported")
