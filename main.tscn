@@ -13,6 +13,14 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.10706138, 0.21968019, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [node name="Main" type="Node" unique_id=1666758805]
 script = ExtResource("1_0xm2m")
 levels = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
@@ -23,11 +31,21 @@ levels = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=733257512]
 
-[node name="CoinBar" type="ProgressBar" parent="HUD" unique_id=1934305203]
+[node name="coinBar" type="ProgressBar" parent="HUD" unique_id=1934305203]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 10.0
 grow_horizontal = 2
 theme_override_constants/outline_size = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_1bvp3")
+show_percentage = false
+
+[node name="blue_flaskBar" type="ProgressBar" parent="HUD" unique_id=904145358]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 20.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
 show_percentage = false

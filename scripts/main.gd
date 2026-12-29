@@ -11,6 +11,7 @@ var totals := {}
 var collected := {}
 
 func _ready():
+	print_tree_pretty()
 	load_level()
 
 # Loads the level from levels folder and sets them up
@@ -48,12 +49,12 @@ func load_level():
 	print("Level loading done")
 	
 	# Update bars
-	update_coin_bar()
+	update_progress_bars("")
 
 # Counts a picked-up item and changes level once all points are collected
 func items_collected(item: String):
 	collected[item] = collected.get(item, 0) + 1
-	update_coin_bar()
+	update_progress_bars(item)
 	score += 1
 	print(item, ": ", collected[item], "/", totals.get(item, 0))
 
@@ -63,7 +64,23 @@ func items_collected(item: String):
 			index += 1
 			load_level.call_deferred()
 
+
 # Fills the bar according to the coins collected
-func update_coin_bar():
-	$HUD/CoinBar.max_value = max(totals.get("coin", 0), 1)
-	$HUD/CoinBar.value = collected.get("coin", 0)
+const ITEM_TYPES: Array[String] = ["coin", "blue_flask"]
+
+# Updates one progress bar, or all of them if item is ""
+func update_progress_bars(item: String = ""):
+	print("updating progress bar with item: ", item)
+	if item == "":
+		for type in ITEM_TYPES:
+			update_progress_bars(type)
+		return
+
+	var bar: ProgressBar = get_node_or_null("HUD/" + item + "Bar")
+	print(bar)
+	if bar == null:
+		print("error")
+		return  # no bar for this item
+	print("updating")
+	bar.max_value = max(totals.get(item, 0), 1)
+	bar.value = collected.get(item, 0)
