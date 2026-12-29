@@ -46,10 +46,14 @@ func load_level():
 	# Teleport the player to Spawn node (Spawn node (marker2D) must be on every level)
 	$Player.teleport(level.get_node("Spawn").global_position)
 	print("Level loading done")
+	
+	# Update bars
+	update_coin_bar()
 
 # Counts a picked-up item and changes level once all points are collected
 func items_collected(item: String):
 	collected[item] = collected.get(item, 0) + 1
+	update_coin_bar()
 	score += 1
 	print(item, ": ", collected[item], "/", totals.get(item, 0))
 
@@ -58,3 +62,8 @@ func items_collected(item: String):
 		if index + 1 < levels.size():
 			index += 1
 			load_level.call_deferred()
+
+# Fills the bar according to the coins collected
+func update_coin_bar():
+	$HUD/CoinBar.max_value = max(totals.get("coin", 0), 1)
+	$HUD/CoinBar.value = collected.get("coin", 0)

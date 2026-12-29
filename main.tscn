@@ -5,6 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://dvvx1sh8ie5g7" path="res://players/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b8g17f6hehdq7" path="res://levels/second_level.tscn" id="3_lquwl"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.6, 0.54806095, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [node name="Main" type="Node" unique_id=1666758805]
 script = ExtResource("1_0xm2m")
 levels = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
@@ -12,3 +20,14 @@ levels = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
 [node name="LevelHolder" type="Node" parent="." unique_id=555064365]
 
 [node name="Player" parent="." unique_id=1309182955 instance=ExtResource("2_h2yge")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=733257512]
+
+[node name="CoinBar" type="ProgressBar" parent="HUD" unique_id=1934305203]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 10.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_1bvp3")
+show_percentage = false

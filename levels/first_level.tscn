@@ -12,7 +12,7 @@ tile_map_data = PackedByteArray("AAD9//z/AAABAAAAAAD8//z/AAACAAAAAAD7//z/AAABAAA
 tile_set = ExtResource("1_q3uw2")
 
 [node name="Pellets" type="TileMapLayer" parent="." unique_id=508730895]
-tile_map_data = PackedByteArray("AAACAAAABAAAAAAAAQABAAEABAAAAAAAAwACAAEABAAAAAAAAwA=")
+tile_map_data = PackedByteArray("AAACAAAABAAAAAAAAQABAAEABAAAAAAAAwACAAEABAAAAAAAAwADAAAABAAAAAAAAQAEAAAABAAAAAAAAQAFAAAABAAAAAAAAQAGAAAABAAAAAAAAQAHAAAABAAAAAAAAQAIAAAABAAAAAAAAQA=")
 tile_set = ExtResource("2_q3uw2")
 
 [node name="Enemies" type="TileMapLayer" parent="." unique_id=521454133]
