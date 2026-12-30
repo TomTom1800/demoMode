@@ -21,6 +21,14 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.6, 0.107360855, 0.11486714, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
 [node name="Main" type="Node" unique_id=1666758805]
 script = ExtResource("1_0xm2m")
 levels = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
@@ -48,4 +56,13 @@ offset_bottom = 20.0
 grow_horizontal = 2
 theme_override_constants/outline_size = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
+show_percentage = false
+
+[node name="red_flaskBar" type="ProgressBar" parent="HUD" unique_id=1837328467]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_lquwl")
 show_percentage = false

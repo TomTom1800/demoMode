@@ -66,7 +66,7 @@ func items_collected(item: String):
 
 
 # Fills the bar according to the coins collected
-const ITEM_TYPES: Array[String] = ["coin", "blue_flask"]
+const ITEM_TYPES: Array[String] = ["coin", "blue_flask", "red_flask"]
 
 # Updates one progress bar, or all of them if item is ""
 func update_progress_bars(item: String = ""):

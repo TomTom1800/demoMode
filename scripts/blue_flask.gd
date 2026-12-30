@@ -6,7 +6,6 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 
 # if body with "collect_item" method in its script enters, the object gets collected and is removed.
-
 func _on_body_entered(body):
 	if body.has_method("collect_item"):
 		body.collect_item("blue_flask")

@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://cvewbhlf3nqkg" path="res://items/coin.tscn" id="1_gfnkm"]
 [ext_resource type="PackedScene" uid="uid://55ck2cc6uank" path="res://items/blue_flask.tscn" id="2_o4lk4"]
+[ext_resource type="PackedScene" uid="uid://wrrdqklj4ejm" path="res://items/red_flask.tscn" id="2_qh1be"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jfa7v"]
 resource_name = "animatedCoin"
 scenes/1/scene = ExtResource("1_gfnkm")
+scenes/2/scene = ExtResource("2_qh1be")
 scenes/3/scene = ExtResource("2_o4lk4")
 
 [resource]
