@@ -13,9 +13,12 @@ func _ready():
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar.update()
 
-	# Mark tiles that have collision as solid
+	# Mark walls and player-only gates as solid for the enemy
 	for cell in walls.get_used_cells():
-		if walls.get_cell_tile_data(cell).get_collision_polygons_count(0) > 0:
+		var data = walls.get_cell_tile_data(cell)
+		if data.get_collision_polygons_count(0) > 0 \
+			or data.get_custom_data("player_only") \
+			or data.get_custom_data("one_way") != Vector2i.ZERO:
 			astar.set_point_solid(cell)
 
 	# Centers the enemy to its starting square
@@ -23,6 +26,14 @@ func _ready():
 	target = global_position
 	$Area2D.body_entered.connect(_on_body_entered)
 	print("Enemy loading done")
+	
+	# Enemies treat doors as walls
+	add_to_group("enemies")
+	var doors: TileMapLayer = owner.get_node_or_null("Doors")
+	if doors:
+		for cell in doors.get_used_cells():
+			if astar.is_in_boundsv(cell):
+				astar.set_point_solid(cell)
 
 func _physics_process(delta):
 	# Opponent starts executing its operations only when the game is on
@@ -61,3 +72,8 @@ func _on_body_entered(body):
 	if body.is_in_group("player"):
 		print("Basic enemy killed the player")
 		get_tree().current_scene.load_level.call_deferred()
+
+# Called when a door opens so enemies can pass through
+func unblock(cell: Vector2i):
+	if astar.is_in_boundsv(cell):
+		astar.set_point_solid(cell, false)

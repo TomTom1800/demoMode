@@ -62,6 +62,8 @@ func get_nearest_grid_center() -> Vector2:
 func can_move(dir: Vector2) -> bool:
 	if dir == Vector2.ZERO:
 		return false
+	if not gate_allows(dir):
+		return false
 	
 	# Checks if the tile is free in the direction of dir
 	var query = PhysicsRayQueryParameters2D.create(
@@ -86,3 +88,17 @@ func teleport(pos: Vector2):
 	next_direction = Vector2.ZERO
 	collected = {}
 	print("Player teleported")
+
+
+# One-way gates can only be entered and left in their own direction
+func gate_allows(dir: Vector2) -> bool:
+	var walls: TileMapLayer = get_parent().level.get_node("Walls")
+	var cell = walls.local_to_map(walls.to_local(global_position))
+
+	for c in [cell, cell + Vector2i(dir)]:
+		var data = walls.get_cell_tile_data(c)
+		if data:
+			var one_way: Vector2i = data.get_custom_data("one_way")
+			if one_way != Vector2i.ZERO and one_way != Vector2i(dir):
+				return false
+	return true

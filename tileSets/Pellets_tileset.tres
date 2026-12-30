@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://55ck2cc6uank" path="res://items/blue_flask.tscn" id="2_o4lk4"]
 [ext_resource type="PackedScene" uid="uid://wrrdqklj4ejm" path="res://items/red_flask.tscn" id="2_qh1be"]
 [ext_resource type="PackedScene" uid="uid://bp2dv0a2io7aj" path="res://items/heart.tscn" id="4_h27uq"]
+[ext_resource type="PackedScene" uid="uid://ouf6vlck70yg" path="res://gold_key.tscn" id="5_jpr55"]
+[ext_resource type="PackedScene" uid="uid://bf8s5r4u5jlt6" path="res://silver_key.tscn" id="6_bbt7w"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jfa7v"]
 resource_name = "animatedCoin"
@@ -11,6 +13,8 @@ scenes/1/scene = ExtResource("1_gfnkm")
 scenes/2/scene = ExtResource("2_qh1be")
 scenes/3/scene = ExtResource("2_o4lk4")
 scenes/4/scene = ExtResource("4_h27uq")
+scenes/5/scene = ExtResource("5_jpr55")
+scenes/6/scene = ExtResource("6_bbt7w")
 
 [resource]
 physics_layer_0/collision_layer = 4

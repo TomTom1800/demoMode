@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bf8s5r4u5jlt6"]
+
+[ext_resource type="Texture2D" uid="uid://dqbys54lbqkkp" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/keys/keys_2_1.png" id="1_v058c"]
+[ext_resource type="Texture2D" uid="uid://cogmp24gv62f8" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/keys/keys_2_2.png" id="2_s7lye"]
+[ext_resource type="Texture2D" uid="uid://ci5h0jptulou7" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/keys/keys_2_3.png" id="3_7ao5o"]
+[ext_resource type="Texture2D" uid="uid://dblmfbdeel8je" path="res://art/2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/items and trap_animation/keys/keys_2_4.png" id="4_n5g8d"]
+[ext_resource type="Script" uid="uid://kd765orl4cxb" path="res://silver_key.gd" id="5_v058c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_getay"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_v058c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_s7lye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7ao5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n5g8d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0180w"]
+size = Vector2(9, 8)
+
+[node name="GoldKey" type="AnimatedSprite2D" unique_id=1442715275]
+sprite_frames = SubResource("SpriteFrames_getay")
+autoplay = "default"
+frame_progress = 0.364169
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1349128417]
+collision_mask = 2
+script = ExtResource("5_v058c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1848433774]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_0180w")
