@@ -7,22 +7,30 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.6, 0.54806095, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
 bg_color = Color(0.10706138, 0.21968019, 0.6, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
 bg_color = Color(0.6, 0.107360855, 0.11486714, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxbwj"]
+bg_color = Color(0.07794553, 0.6, 0.0676127, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -65,4 +73,13 @@ offset_top = 20.0
 offset_bottom = 30.0
 grow_horizontal = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_lquwl")
+show_percentage = false
+
+[node name="heartBar" type="ProgressBar" parent="HUD" unique_id=654998115]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_uxbwj")
 show_percentage = false

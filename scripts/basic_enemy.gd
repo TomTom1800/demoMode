@@ -29,7 +29,10 @@ func _physics_process(delta):
 	if not get_tree().current_scene.gameOn:
 		return
 		
-	
+	# Only move while visible on the player's screen
+	if not $VisibleOnScreenNotifier2D.is_on_screen():
+		return
+		
 	# Handling enemy movement
 	var step = speed * delta
 	if global_position.distance_to(target) <= step:
@@ -57,4 +60,4 @@ func _on_body_entered(body):
 	print("body entered: ", body.name)
 	if body.is_in_group("player"):
 		print("Basic enemy killed the player")
-		get_tree().reload_current_scene.call_deferred()
+		get_tree().current_scene.load_level.call_deferred()
